@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run C++",
+      "type": "shell",
+      "command": "cmd.exe",
+      "args": [
+        "/c",
+        "taskkill /f /im ${fileBasenameNoExtension}.exe 2>nul & g++ \"${file}\" -std=c++17 -o \"${fileBasenameNoExtension}\" && \"${fileBasenameNoExtension}\" < input.txt > output.txt"
+       ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false
+      }
+    }
+  ]
+}
